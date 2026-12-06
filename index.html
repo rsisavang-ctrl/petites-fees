@@ -149,6 +149,15 @@ dialog::backdrop{background:rgba(20,14,24,.6)}
 .top.on{opacity:1;transform:none;pointer-events:auto}
 .top:hover{transform:translateY(-3px)}
 .top svg{width:22px;height:22px}
+/* mode Noël (1er décembre - 6 janvier) */
+.xmas{background:#1f4d3a;color:#f6ecd2;text-align:center;padding:10px 16px;font-size:15px}
+.xmas a{color:#f3d48a;font-weight:500;margin-left:8px;white-space:nowrap}
+.noel .btn{background:#1f4d3a;border-color:#1f4d3a;color:#fff}
+.noel .btn:hover{background:transparent;color:var(--ink);border-color:var(--ink)}
+.noel .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.noel .btn.ghost:hover{background:#1f4d3a;border-color:#1f4d3a;color:#fff}
+.gift{position:absolute;right:12px;top:12px;background:#1f4d3a;color:#f6ecd2;font-size:12.5px;padding:3px 10px;white-space:nowrap}
+.flake{fill:none;stroke:light-dark(#aebdd3,#dfe7f3);stroke-width:7;stroke-linecap:round}
 @media(max-width:1040px){nav ul{display:none}}
 @media(max-width:480px){nav .wrap{flex-wrap:nowrap}.logo{font-size:19px;white-space:normal;line-height:1.1}nav .btn{flex:none;min-height:40px;padding:0 12px;font-size:13px}}
 @media(max-width:820px){.hero-top,.order .wrap,.atelier .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
@@ -168,8 +177,11 @@ dialog::backdrop{background:rgba(20,14,24,.6)}
       <rect x="47.5" y="30" width="5" height="34" rx="2.5" fill="#241a2b"/>
       <path d="M49 31 C46 22 42 18 38 16 M51 31 C54 22 58 18 62 16" stroke="#241a2b" stroke-width="1.6" fill="none" stroke-linecap="round"/>
     </symbol>
+    <symbol id="fl" viewBox="-50 -50 100 100"><g class="flake"><path d="M0-44V44M-38-22 38 22M-38 22 38-22"/><path d="M-10-34 0-24 10-34M-10 34 0 24 10 34M-34-6-21-12-24-26M34 6 21 12 24 26M-34 6-21 12-24 26M34-6 21-12 24-26"/></g></symbol>
   </defs>
 </svg>
+
+<div class="xmas" id="xmas" hidden>Noël approche : offrez une création faite main, unique.<a href="#creations" id="xlink">Voir les idées cadeaux</a></div>
 
 <nav aria-label="Navigation principale"><div class="wrap">
   <a class="logo" href="#accueil"><svg aria-hidden="true"><use href="#bf"/></svg>Les petites fées des Monts d'Or</a>
@@ -295,7 +307,7 @@ dialog::backdrop{background:rgba(20,14,24,.6)}
 {
 const TEL='33612918275';
 const P=[
- {id:'demilune',cat:'Sacs',name:'Sac Demi-lune',img:'img/demi-lune.jpg',pos:'50% 45%',price:'59 €',state:'Pièce unique',
+ {id:'demilune',gift:1,cat:'Sacs',name:'Sac Demi-lune',img:'img/demi-lune.jpg',pos:'50% 45%',price:'59 €',state:'Pièce unique',
   txt:'Un petit sac rond en vert d’eau et noir, côtes en relief tout autour et rabat noir. Anse tressée noire et attaches dorées.',
   det:['Mailles serrées en relief','Rabat avec fermoir','Anse tressée noire, finitions dorées']},
  {id:'kaki',cat:'Sacs',name:'Sac Kaki doré',img:'img/sac-kaki.jpg',more:['img/sac-kaki-ouvert.jpg'],pos:'50% 50%',price:'45 €',state:'Pièce unique',
@@ -313,19 +325,19 @@ const P=[
  {id:'granny',cat:'Sacs',name:'Cabas Granny rose',img:'img/sac-rose.jpg',pos:'50% 50%',price:'38 €',state:'Pièce unique',
   txt:'Un grand cabas en granny square aux tons rose, framboise et violet, avec une anse tressée façon cuir.',
   det:['Coton, point granny en diagonale','Anse tressée marron, attaches dorées','Fermeture par bouton aimanté']},
- {id:'ecureuil',cat:'Doudous',name:'L’Écureuil',img:'img/ecureuil.jpg',pos:'50% 45%',price:'45 €',state:'Pièce unique',
+ {id:'ecureuil',gift:1,cat:'Doudous',name:'L’Écureuil',img:'img/ecureuil.jpg',pos:'50% 45%',price:'45 €',state:'Pièce unique',
   txt:'Un grand écureuil en velours chocolat, queue rayée et noisette entre les pattes.',
   det:['Fil chenille velours, très doux','Yeux de sécurité','Grand format']},
- {id:'abeille',cat:'Doudous',name:'La Petite Abeille',img:'img/abeille.jpg',pos:'50% 40%',price:'40 €',state:'Pièce unique',
+ {id:'abeille',gift:1,cat:'Doudous',name:'La Petite Abeille',img:'img/abeille.jpg',pos:'50% 40%',price:'40 €',state:'Pièce unique',
   txt:'Une abeille toute ronde en velours jaune et noir, avec ses ailes blanches et ses antennes.',
   det:['Fil chenille velours','Yeux de sécurité','Se tient assise']},
- {id:'chien',cat:'Doudous',name:'Le Petit Chien',img:'img/chien.jpg',pos:'50% 50%',price:'40 €',state:'Pièce unique',
+ {id:'chien',gift:1,cat:'Doudous',name:'Le Petit Chien',img:'img/chien.jpg',pos:'50% 50%',price:'40 €',state:'Pièce unique',
   txt:'Un chiot assis en velours gris et crème, truffe noire et coussinets roses sous les pattes.',
   det:['Fil chenille velours','Yeux de sécurité','Se tient assis']},
- {id:'fees',cat:'Doudous',name:'Les fées Anis & Lagon',img:'img/fees.jpg',pos:'50% 40%',price:'25 € pièce',state:'2 disponibles',
+ {id:'fees',gift:1,cat:'Doudous',name:'Les fées Anis & Lagon',img:'img/fees.jpg',pos:'50% 40%',price:'25 € pièce',state:'2 disponibles',
   txt:'Deux petites fées endormies, ailes ourlées de blanc et antennes tressées. Vert anis ou bleu lagon.',
   det:['Coton doux, rembourrage hypoallergénique','Yeux brodés, sans pièce dure','Environ 15 cm']},
- {id:'mini',cat:'Doudous',name:'Le Petit Bonhomme vert',img:'img/personnage.jpg',pos:'50% 40%',price:'15 €',state:'Pièce unique',
+ {id:'mini',gift:1,cat:'Doudous',name:'Le Petit Bonhomme vert',img:'img/personnage.jpg',pos:'50% 40%',price:'15 €',state:'Pièce unique',
   txt:'Une mini figurine verte aux grandes oreilles et son col écru, à poser sur une étagère ou sur une gourde.',
   det:['Coton','Yeux de sécurité','Mini format']}
 ];
@@ -335,10 +347,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const art='<svg viewBox="0 0 100 125" aria-hidden="true"><use href="#bf" x="30" y="44" width="40" height="35"/></svg>';
 const wa=(t,n=TEL)=>'https://wa.me/'+n+'?text='+encodeURIComponent(t);
 let cat='Tout';
+const today=new Date(),NOEL=location.hash==='#noel'||today.getMonth()===11||(today.getMonth()===0&&today.getDate()<=6);
+if(NOEL){document.documentElement.classList.add('noel');CATS.push('Idées cadeaux');const x=document.getElementById('xmas');x.hidden=false;document.getElementById('xlink').addEventListener('click',()=>{cat='Idées cadeaux';drawChips();drawGrid()})}
 const chips=document.getElementById('chips'),grid=document.getElementById('grid');
 const drawChips=()=>{chips.innerHTML=CATS.map(c=>`<button class="chip" type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('')};
-const drawGrid=()=>{grid.innerHTML=P.filter(p=>cat==='Tout'||p.cat===cat).map(p=>`<button class="card" type="button" data-id="${p.id}">
- <div class="ph">${p.img?`<img src="${p.img}" alt="${esc(p.name)}" style="object-position:${p.pos}">`:art}<span class="state">${esc(p.state)}</span></div>
+const drawGrid=()=>{grid.innerHTML=P.filter(p=>cat==='Tout'||p.cat===cat||(cat==='Idées cadeaux'&&p.gift)).map(p=>`<button class="card" type="button" data-id="${p.id}">
+ <div class="ph">${p.img?`<img src="${p.img}" alt="${esc(p.name)}" style="object-position:${p.pos}">`:art}<span class="state">${esc(p.state)}</span>${NOEL&&p.gift?'<span class="gift">Idée cadeau</span>':''}</div>
  <div class="bd"><h3>${esc(p.name)}</h3><span class="price">${esc(p.price)}</span><span class="cat">${esc(p.cat)}</span></div></button>`).join('')};
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;drawChips();drawGrid()});
 const dlg=document.getElementById('dlg'),dlgb=document.getElementById('dlgb');
@@ -385,6 +399,14 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   el.style.opacity=(.65+R()*.3).toFixed(2);layer.appendChild(el);
   B.push({el,s,x:R()*innerWidth,y:R()*innerHeight,a:R()*Math.PI*2,v:.5+R()*.7,t:R()*100});
  }
+ const S=[];
+ if(NOEL)for(let i=0;i<(innerWidth<600?8:16);i++){
+  const s=8+R()*14,el=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  el.setAttribute('width',s);el.setAttribute('height',s);el.setAttribute('viewBox','-50 -50 100 100');
+  el.innerHTML='<use href="#fl" x="-50" y="-50" width="100" height="100" style="animation:none"/>';
+  el.style.opacity=(.5+R()*.45).toFixed(2);layer.appendChild(el);
+  S.push({el,x:R()*innerWidth,y:R()*innerHeight,v:.3+R()*.6,t:R()*6,r:R()*60,vr:(R()-.5)*.6});
+ }
  let last=performance.now();
  const fly=now=>{const dt=Math.min(3,(now-last)/16.7);last=now;const W=innerWidth,H=innerHeight;
   for(const b of B){
@@ -393,6 +415,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
    if(b.x<-40)b.x=W+30;if(b.x>W+40)b.x=-30;if(b.y<-40)b.y=H+30;if(b.y>H+40)b.y=-30;
    const tilt=Math.cos(b.a)*18;
    b.el.style.transform='translate('+b.x.toFixed(1)+'px,'+b.y.toFixed(1)+'px) rotate('+tilt.toFixed(1)+'deg)';
+  }
+  for(const f of S){
+   f.y+=f.v*dt;f.t+=.02*dt;f.x+=Math.sin(f.t)*.4*dt;f.r+=f.vr*dt;
+   if(f.y>H+30){f.y=-30;f.x=R()*W}if(f.x<-30)f.x=W+20;if(f.x>W+30)f.x=-20;
+   f.el.style.transform='translate('+f.x.toFixed(1)+'px,'+f.y.toFixed(1)+'px) rotate('+f.r.toFixed(1)+'deg)';
   }
   requestAnimationFrame(fly)};
  requestAnimationFrame(fly);
