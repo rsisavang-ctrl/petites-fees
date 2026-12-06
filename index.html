@@ -144,6 +144,11 @@ dialog::backdrop{background:rgba(20,14,24,.6)}
 .flight use{transform-box:fill-box;transform-origin:center;animation:flap .32s ease-in-out infinite alternate}
 @keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
 @media(prefers-reduced-motion:reduce){.flight{display:none}}
+/* bouton retour en haut */
+.top{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:6;width:52px;height:52px;border:0;border-radius:50%;background:linear-gradient(135deg,#ddd0ec,#8a6fae 70%,#6d5390);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(109,83,144,.6);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.top.on{opacity:1;transform:none;pointer-events:auto}
+.top:hover{transform:translateY(-3px)}
+.top svg{width:22px;height:22px}
 @media(max-width:1040px){nav ul{display:none}}
 @media(max-width:480px){nav .wrap{flex-wrap:nowrap}.logo{font-size:19px;white-space:normal;line-height:1.1}nav .btn{flex:none;min-height:40px;padding:0 12px;font-size:13px}}
 @media(max-width:820px){.hero-top,.order .wrap,.atelier .wrap,.faq .wrap{grid-template-columns:minmax(0,1fr)}footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
@@ -282,6 +287,8 @@ dialog::backdrop{background:rgba(20,14,24,.6)}
   <p class="copy">© 2026 Les petites fées des Monts d'Or · <a href="mentions-legales.html">Mentions légales</a></p>
 </div></footer>
 
+<button class="top" id="top" type="button" aria-label="Remonter en haut de la page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
 <dialog id="dlg" aria-label="Détail de la création"><div class="dlg" id="dlgb"></div></dialog>
 
 <script>
@@ -362,6 +369,11 @@ ids.forEach(i=>el(i).addEventListener('input',upd));
 document.getElementById('f').addEventListener('submit',e=>e.preventDefault());
 el('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());el('ok').textContent='Message copié'}catch(e){el('ok').textContent='Copie impossible : sélectionnez le texte ci-dessus'}setTimeout(()=>el('ok').textContent='',3000)});
 drawChips();drawGrid();drawSw();upd();
+/* bouton retour en haut */
+const top=document.getElementById('top');
+const showTop=()=>top.classList.toggle('on',scrollY>500);
+addEventListener('scroll',showTop,{passive:true});showTop();
+top.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});document.querySelector('.logo').focus({preventScroll:true})});
 /* papillons qui volent au hasard */
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const layer=document.createElement('div');layer.className='flight';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
